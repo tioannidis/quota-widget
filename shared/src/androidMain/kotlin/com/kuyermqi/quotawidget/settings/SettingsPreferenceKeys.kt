@@ -20,6 +20,7 @@ internal val REFRESH_PHASE_PLATFORM_IDS: List<String> = buildList {
     add(PlatformIds.MAGPIE)
     add(PlatformIds.KIMI_CODE)
     add(PlatformIds.ZHIPU)
+    add(PlatformIds.MISTRAL)
     addAll(PlatformIds.sessionPlatforms)
 }
 
@@ -75,6 +76,11 @@ internal object SettingsKeys {
     val ZHIPU_USAGE_DISPLAY = stringPreferencesKey("zhipu_usage_display")
     val ZHIPU_USAGE_PROGRESS_STYLE = stringPreferencesKey("zhipu_usage_progress_style")
     val ZHIPU_USAGE_RESET_STYLE = stringPreferencesKey("zhipu_usage_reset_style")
+    val MISTRAL_API_KEY_ENC = stringPreferencesKey("mistral_api_key_enc")
+    val MISTRAL_WIDGET_WINDOW = stringPreferencesKey("mistral_widget_window")
+    val MISTRAL_USAGE_DISPLAY = stringPreferencesKey("mistral_usage_display")
+    val MISTRAL_USAGE_PROGRESS_STYLE = stringPreferencesKey("mistral_usage_progress_style")
+    val MISTRAL_USAGE_RESET_STYLE = stringPreferencesKey("mistral_usage_reset_style")
     val ACTIVE_PLATFORM_ID = stringPreferencesKey("active_platform_id")
     val LEGACY_WIDGET_STATUS = stringPreferencesKey("widget_status")
     val LEGACY_WIDGET_ERROR = stringPreferencesKey("widget_error")
@@ -109,6 +115,7 @@ internal val NEW_API_KEY_AD = "new_api_key".encodeToByteArray()
 internal val MAGPIE_KEY_AD = "magpie_key".encodeToByteArray()
 internal val KIMI_CODE_KEY_AD = "kimi_code_api_key".encodeToByteArray()
 internal val ZHIPU_KEY_AD = "zhipu_api_key".encodeToByteArray()
+internal val MISTRAL_KEY_AD = "mistral_api_key".encodeToByteArray()
 
 internal fun sessionAccessKey(platformId: String) =
     stringPreferencesKey("session_${platformId}_access_enc")

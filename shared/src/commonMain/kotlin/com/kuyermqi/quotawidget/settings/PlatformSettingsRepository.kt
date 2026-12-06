@@ -197,6 +197,22 @@ data class ZhipuSettings(
 }
 
 /**
+ * Mistral La Plateforme: a standard API key reads the subscription's monthly API
+ * budget from `GET /v1/billing/budget` (needs the `see_org_inference_usage` permission).
+ * No region switch — api.mistral.ai is global.
+ */
+data class MistralSettings(
+    val apiKey: String = "",
+    val widgetWindowKind: UsageWindowKind = UsageWindowKind.MONTHLY,
+    val usageDisplayMode: UsageDisplayMode = UsageDisplayMode.USED,
+    val usageProgressStyle: UsageProgressStyle = UsageProgressStyle.BAR,
+    val usageResetStyle: UsageResetStyle = UsageResetStyle.HIDDEN,
+) {
+    val isConfigured: Boolean
+        get() = apiKey.isNotBlank()
+}
+
+/**
  * Atomically merges a refresh result into persisted settings: [guard] sees the value that is
  * stored when the write happens, [transform] maps it to the merged result, and the write is
  * skipped entirely (returning false) when [guard] rejects that value.
@@ -245,6 +261,11 @@ interface PlatformSettingsRepository {
     suspend fun getZhipuSettings(): ZhipuSettings
     suspend fun saveZhipuSettings(settings: ZhipuSettings)
     suspend fun clearZhipuSettings()
+
+    fun observeMistralSettings(): Flow<MistralSettings>
+    suspend fun getMistralSettings(): MistralSettings
+    suspend fun saveMistralSettings(settings: MistralSettings)
+    suspend fun clearMistralSettings()
 
     fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings>
     suspend fun getSessionSettings(platformId: String): SessionPlatformSettings

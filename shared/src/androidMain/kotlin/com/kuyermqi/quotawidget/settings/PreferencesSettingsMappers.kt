@@ -182,6 +182,25 @@ internal fun Preferences.toZhipuSettings(crypto: SettingsCrypto): ZhipuSettings 
     )
 }
 
+internal fun Preferences.toMistralSettings(crypto: SettingsCrypto): MistralSettings {
+    val apiKey = this[SettingsKeys.MISTRAL_API_KEY_ENC]
+        ?.let { runCatching { crypto.decrypt(it, MISTRAL_KEY_AD) }.getOrDefault("") }
+        .orEmpty()
+    return MistralSettings(
+        apiKey = apiKey,
+        widgetWindowKind = this[SettingsKeys.MISTRAL_WIDGET_WINDOW]
+            ?.let { UsageWindowKind.fromStorage(it) }
+            ?: UsageWindowKind.MONTHLY,
+        usageDisplayMode = UsageDisplayMode.fromStorage(this[SettingsKeys.MISTRAL_USAGE_DISPLAY]),
+        usageProgressStyle = UsageProgressStyle.fromStorage(
+            this[SettingsKeys.MISTRAL_USAGE_PROGRESS_STYLE],
+        ),
+        usageResetStyle = UsageResetStyle.fromStorage(
+            this[SettingsKeys.MISTRAL_USAGE_RESET_STYLE],
+        ),
+    )
+}
+
 internal fun Preferences.toSessionSettings(
     platformId: String,
     crypto: SettingsCrypto,
@@ -253,6 +272,9 @@ internal fun Preferences.toStoredCredentialPresence(platformId: String): StoredC
         )
         PlatformIds.ZHIPU -> StoredCredentialPresence(
             hasApiKey = this[SettingsKeys.ZHIPU_API_KEY_ENC].isStored(),
+        )
+        PlatformIds.MISTRAL -> StoredCredentialPresence(
+            hasApiKey = this[SettingsKeys.MISTRAL_API_KEY_ENC].isStored(),
         )
         in PlatformIds.sessionPlatforms -> StoredCredentialPresence(
             hasAccessToken = this[sessionAccessKey(platformId)].isStored(),

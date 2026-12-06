@@ -17,6 +17,7 @@ import com.kuyermqi.quotawidget.settings.CodexSettings
 import com.kuyermqi.quotawidget.settings.DeepSeekSettings
 import com.kuyermqi.quotawidget.settings.KimiCodeSettings
 import com.kuyermqi.quotawidget.settings.MagpieSettings
+import com.kuyermqi.quotawidget.settings.MistralSettings
 import com.kuyermqi.quotawidget.settings.NewApiSettings
 import com.kuyermqi.quotawidget.settings.OpenCodeGoSettings
 import com.kuyermqi.quotawidget.settings.SessionPlatformSettings
@@ -159,6 +160,26 @@ object DebugWidgetSeed {
                 listOf(
                     window(QuotaWindowKind.FIVE_HOUR, 26.0, minutes(2 * 60)),
                     window(QuotaWindowKind.WEEKLY, 41.0, minutes(3 * 24 * 60)),
+                ),
+            ),
+        )
+
+        repo.saveMistralSettings(
+            MistralSettings(
+                apiKey = FAKE_KEY,
+                widgetWindowKind = UsageWindowKind.MONTHLY,
+                usageDisplayMode = UsageDisplayMode.USED,
+                usageProgressStyle = style(PlatformIds.MISTRAL, UsageProgressStyle.CAPSULE),
+                usageResetStyle = resetStyle ?: UsageResetStyle.FOOTER,
+            ),
+        )
+        repo.saveWidgetSuccess(
+            PlatformIds.MISTRAL,
+            snapshot(
+                PlatformIds.MISTRAL,
+                now,
+                listOf(
+                    window(QuotaWindowKind.MONTHLY, 38.0, minutes(11 * 24 * 60)),
                 ),
             ),
         )

@@ -36,7 +36,7 @@
 
 ## Funktionsumfang
 
-- **Anbieterübergreifende Überwachung**: Verfolgen Sie Kontoguthaben und Nutzungszeiträume für DeepSeek, OpenCode Go, Codex, NewAPI, Magpie, Kimi Code, Zhipu Coding Plan, WorkBuddy, WorkBuddy International, Cline Pass, Command Code und Antigravity.
+- **Anbieterübergreifende Überwachung**: Verfolgen Sie Kontoguthaben und Nutzungszeiträume für DeepSeek, OpenCode Go, Codex, NewAPI, Magpie, Kimi Code, Zhipu Coding Plan, Mistral, WorkBuddy, WorkBuddy International, Cline Pass, Command Code und Antigravity.
 - **Flexible Widget-Layouts**: Wählen Sie zwischen den Layouts Standard, Kompakt und Übersicht – mit konfigurierbarer Anzeige von verbrauchten oder verbleibenden Werten, Fortschrittsbalken-Stilen, Rücksetzzeiten und Live-Vorschau in der App.
 - **Zuverlässige Hintergrundaktualisierung**: Automatische Aktualisierung über WorkManager in konfigurierbaren Intervallen (15 Minuten bis 24 Stunden) sowie sofortige manuelle Aktualisierung direkt per Tippen auf das Widget.
 - **Verschlüsselte Zugangsdatenspeicherung**: API-Schlüssel und Sitzungs-Tokens werden vor der Speicherung in DataStore Preferences mit Google Tink verschlüsselt.
@@ -110,6 +110,15 @@
 </details>
 
 <details>
+<details>
+<summary><strong>Mistral</strong></summary>
+
+- **Angezeigte Daten**: Monatliches API-Kontingent des La Plateforme-Abonnements (verbraucht oder verbleibend) inkl. Reset-Zeitpunkt
+- **Konfiguration**: API-Schlüssel (braucht die Berechtigung zum Lesen der Organisationsnutzung)
+- **Widgets**: Standard · Kompakt · Übersicht
+
+</details>
+
 <summary><strong>NewAPI</strong></summary>
 
 - **Angezeigte Daten**: Token-Guthaben (USD) und Verbrauchs-/Restprozentsatz

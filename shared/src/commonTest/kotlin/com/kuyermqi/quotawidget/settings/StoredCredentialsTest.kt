@@ -11,6 +11,7 @@ class StoredCredentialsTest {
         assertFalse(isPlatformConfiguredWithStoredCredentials(PlatformIds.DEEPSEEK, presence()))
         assertFalse(isPlatformConfiguredWithStoredCredentials(PlatformIds.KIMI_CODE, presence()))
         assertFalse(isPlatformConfiguredWithStoredCredentials(PlatformIds.ZHIPU, presence()))
+        assertFalse(isPlatformConfiguredWithStoredCredentials(PlatformIds.MISTRAL, presence()))
         assertFalse(isPlatformConfiguredWithStoredCredentials(PlatformIds.CODEX, presence()))
     }
 
@@ -20,6 +21,7 @@ class StoredCredentialsTest {
         assertTrue(isPlatformConfiguredWithStoredCredentials(PlatformIds.DEEPSEEK, stored))
         assertTrue(isPlatformConfiguredWithStoredCredentials(PlatformIds.KIMI_CODE, stored))
         assertTrue(isPlatformConfiguredWithStoredCredentials(PlatformIds.ZHIPU, stored))
+        assertTrue(isPlatformConfiguredWithStoredCredentials(PlatformIds.MISTRAL, stored))
     }
 
     @Test

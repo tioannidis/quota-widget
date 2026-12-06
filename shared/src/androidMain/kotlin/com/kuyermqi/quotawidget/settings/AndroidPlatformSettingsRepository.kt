@@ -330,6 +330,44 @@ class AndroidPlatformSettingsRepository(
         )
     }
 
+    override fun observeMistralSettings(): Flow<MistralSettings> =
+        dataStore.data.map { prefs -> prefs.toMistralSettings(crypto) }.distinctUntilChanged()
+
+    override suspend fun getMistralSettings(): MistralSettings =
+        dataStore.data.first().toMistralSettings(crypto)
+
+    override suspend fun saveMistralSettings(settings: MistralSettings) {
+        editSettings { prefs ->
+            if (!settings.isConfigured) {
+                prefs.remove(SettingsKeys.MISTRAL_API_KEY_ENC)
+                prefs.clearWidgetPayload(PlatformIds.MISTRAL)
+                prefs[widgetStatusKey(PlatformIds.MISTRAL)] = StoredWidgetStatus.NOT_CONFIGURED
+            } else {
+                prefs[SettingsKeys.MISTRAL_API_KEY_ENC] = encrypt(settings.apiKey, MISTRAL_KEY_AD)
+                val status = prefs[widgetStatusKey(PlatformIds.MISTRAL)]
+                if (status == null ||
+                    status == StoredWidgetStatus.NOT_CONFIGURED ||
+                    status == StoredWidgetStatus.NEEDS_REAUTH
+                ) {
+                    prefs[widgetStatusKey(PlatformIds.MISTRAL)] = StoredWidgetStatus.LOADING
+                }
+            }
+            prefs.applyUsageDisplayPrefs(PlatformIds.MISTRAL, settings.toUsageDisplayPrefs())
+        }
+    }
+
+    override suspend fun clearMistralSettings() {
+        val current = getMistralSettings()
+        saveMistralSettings(
+            MistralSettings(
+                widgetWindowKind = current.widgetWindowKind,
+                usageDisplayMode = current.usageDisplayMode,
+                usageProgressStyle = current.usageProgressStyle,
+                usageResetStyle = current.usageResetStyle,
+            ),
+        )
+    }
+
     override fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings> =
         dataStore.data.map { prefs -> prefs.toSessionSettings(platformId, crypto) }.distinctUntilChanged()
 

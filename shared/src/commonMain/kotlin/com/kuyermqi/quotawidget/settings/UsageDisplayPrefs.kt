@@ -26,6 +26,7 @@ data class UsageDisplayPrefs(
 /** Window kind a platform shows when no choice is stored yet. */
 fun defaultUsageWindowKind(platformId: String): UsageWindowKind = when (platformId) {
     PlatformIds.CODEX -> UsageWindowKind.WEEKLY
+    PlatformIds.MISTRAL -> UsageWindowKind.MONTHLY
     in PlatformIds.sessionPlatforms -> SessionPlatformSettings.defaultWindowKind(platformId)
     else -> UsageWindowKind.ROLLING
 }
@@ -46,7 +47,8 @@ object UsageDisplayPrefFields {
         PlatformIds.CODEX,
         PlatformIds.MAGPIE,
         PlatformIds.KIMI_CODE,
-        PlatformIds.ZHIPU -> ALL
+        PlatformIds.ZHIPU,
+        PlatformIds.MISTRAL -> ALL
         PlatformIds.NEW_API -> setOf(
             UsageDisplayPrefField.DISPLAY_MODE,
             UsageDisplayPrefField.PROGRESS_STYLE,
@@ -130,6 +132,13 @@ internal fun KimiCodeSettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDi
 )
 
 internal fun ZhipuSettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDisplayPrefs(
+    windowKind = widgetWindowKind,
+    usageDisplayMode = usageDisplayMode,
+    usageProgressStyle = usageProgressStyle,
+    usageResetStyle = usageResetStyle,
+)
+
+internal fun MistralSettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDisplayPrefs(
     windowKind = widgetWindowKind,
     usageDisplayMode = usageDisplayMode,
     usageProgressStyle = usageProgressStyle,

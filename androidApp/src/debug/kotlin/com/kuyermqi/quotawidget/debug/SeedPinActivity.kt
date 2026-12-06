@@ -87,6 +87,8 @@ class SeedPinActivity : Activity() {
             "Codex 2×1" to "CodexCompactWidgetReceiver",
             "Zhipu 2×2" to "ZhipuWidgetReceiver",
             "Zhipu 2×1" to "ZhipuCompactWidgetReceiver",
+            "Mistral 2×2" to "MistralWidgetReceiver",
+            "Mistral 2×1" to "MistralCompactWidgetReceiver",
             "Command Code 2×2" to "CommandCodeWidgetReceiver",
             "Cline 2×2" to "ClineWidgetReceiver",
             "WorkBuddy 2×2" to "WorkBuddyWidgetReceiver",
@@ -97,6 +99,7 @@ class SeedPinActivity : Activity() {
             "OpenCode 总览" to "OpenCodeGoOverviewWidgetReceiver",
             "Kimi 总览" to "KimiCodeOverviewWidgetReceiver",
             "Zhipu 总览" to "ZhipuOverviewWidgetReceiver",
+            "Mistral 总览" to "MistralOverviewWidgetReceiver",
         )
     }
 }

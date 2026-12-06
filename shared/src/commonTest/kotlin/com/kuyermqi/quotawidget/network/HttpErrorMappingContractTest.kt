@@ -10,6 +10,7 @@ import com.kuyermqi.quotawidget.domain.HttpStatusException
 import com.kuyermqi.quotawidget.domain.SessionExpiredException
 import com.kuyermqi.quotawidget.kimi.KimiCodeUsageClient
 import com.kuyermqi.quotawidget.magpie.MagpieQuotaClient
+import com.kuyermqi.quotawidget.mistral.MistralBillingClient
 import com.kuyermqi.quotawidget.newapi.NewApiUsageClient
 import com.kuyermqi.quotawidget.opencode.OpenCodeGoClient
 import com.kuyermqi.quotawidget.settings.SessionPlatformSettings
@@ -70,6 +71,9 @@ class HttpErrorMappingContractTest {
         },
         PlatformCase("Zhipu") { http ->
             ZhipuUsageClient(http).fetchUsage("sk-test")
+        },
+        PlatformCase("Mistral") { http ->
+            MistralBillingClient(http).fetchQuota("sk-test")
         },
         PlatformCase("WorkBuddy") { http ->
             WorkBuddyClient(http).fetchQuota(WorkBuddyRegion.CHINA, session, saveSession)

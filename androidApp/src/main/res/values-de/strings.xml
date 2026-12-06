@@ -39,6 +39,12 @@
     <string name="widget_zhipu_compact_description">Zhipu Coding Plan-Kontingent in einer Zeile in Prozent anzeigen</string>
     <string name="widget_zhipu_overview_label">Zhipu-Nutzungsübersicht</string>
     <string name="widget_zhipu_overview_description">5-Stunden- und wöchentliche Zhipu Coding Plan-Prozente zusammen anzeigen</string>
+    <string name="widget_mistral_label">Mistral-Nutzung</string>
+    <string name="widget_mistral_description">Mistral-Subscription-API-Kontingent in Prozent anzeigen; wird monatlich zurückgesetzt</string>
+    <string name="widget_mistral_compact_label">Mistral-Nutzung</string>
+    <string name="widget_mistral_compact_description">Mistral-Subscription-API-Kontingent in einer Zeile in Prozent anzeigen</string>
+    <string name="widget_mistral_overview_label">Mistral-Nutzungsübersicht</string>
+    <string name="widget_mistral_overview_description">Monatliches Mistral-Subscription-API-Kontingent anzeigen</string>
     <string name="widget_magpie_overview_label">Magpie-Nutzungsübersicht</string>
     <string name="widget_magpie_overview_description">5-Stunden-, wöchentliche und monatliche Kontingente des gewählten Magpie-Gateway-Anbieters zusammen anzeigen</string>
     <string name="widget_loading">Wird geladen…</string>
@@ -49,6 +55,7 @@
     <string name="platform_name_magpie">Magpie</string>
     <string name="platform_name_kimi_code">Kimi Code</string>
     <string name="platform_name_zhipu">Zhipu</string>
+    <string name="platform_name_mistral" translatable="false">Mistral</string>
     <string name="widget_preview_sample_balance">$12.50</string>
     <string name="widget_preview_sample_percent">42%</string>
     <string name="widget_preview_sample_percent_rolling">19%</string>
@@ -203,6 +210,8 @@
     <string name="kimi_code_invalid_key">Der Kimi Code API-Schlüssel ist ungültig oder abgelaufen. Prüfen Sie die Konfiguration.</string>
     <string name="zhipu_api_key_hint">Ein auf der Zhipu Coding Plan-Seite erstellter Plan-API-Schlüssel (für Team-Tarife den Team-Schlüssel verwenden)</string>
     <string name="zhipu_invalid_key">Der Zhipu API-Schlüssel ist ungültig oder abgelaufen. Prüfen Sie die Konfiguration.</string>
+    <string name="mistral_api_key_hint">Ein Mistral-API-Schlüssel von console.mistral.ai (La Plateforme) mit Berechtigung zum Lesen der Organisationsnutzung</string>
+    <string name="mistral_invalid_key">Der Mistral-API-Schlüssel ist ungültig, abgelaufen oder hat keine Nutzungsberechtigung. Prüfen Sie die Konfiguration.</string>
     <string name="widget_fetch_failed">Abruf fehlgeschlagen</string>
     <string name="widget_error_session_expired">Sitzung abgelaufen. Bitte erneut anmelden.</string>
     <string name="widget_error_quota_unavailable">Die Plattform hat keine Quotendaten geliefert</string>

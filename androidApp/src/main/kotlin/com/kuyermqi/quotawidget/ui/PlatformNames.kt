@@ -23,6 +23,7 @@ fun platformNameRes(platformId: String, homeList: Boolean = false): Int? = when 
     PlatformIds.CLINE -> R.string.platform_name_cline
     PlatformIds.COMMAND_CODE -> R.string.platform_name_command_code
     PlatformIds.ANTIGRAVITY -> R.string.platform_name_antigravity
+    PlatformIds.MISTRAL -> R.string.platform_name_mistral
     else -> null
 }
 

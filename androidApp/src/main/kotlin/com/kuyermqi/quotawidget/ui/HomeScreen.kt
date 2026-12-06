@@ -47,6 +47,8 @@ import com.kuyermqi.quotawidget.ui.home.KimiCodeHomeContent
 import com.kuyermqi.quotawidget.ui.home.kimiCodeHomeEffects
 import com.kuyermqi.quotawidget.ui.home.MagpieHomeContent
 import com.kuyermqi.quotawidget.ui.home.magpieHomeEffects
+import com.kuyermqi.quotawidget.ui.home.MistralHomeContent
+import com.kuyermqi.quotawidget.ui.home.mistralHomeEffects
 import com.kuyermqi.quotawidget.ui.home.NewApiHomeContent
 import com.kuyermqi.quotawidget.ui.home.newApiHomeEffects
 import com.kuyermqi.quotawidget.ui.home.OpenCodeGoHomeContent
@@ -109,6 +111,7 @@ fun HomeScreen(
     val magpie = homeViewModel.magpie
     val kimiCode = homeViewModel.kimiCode
     val zhipu = homeViewModel.zhipu
+    val mistral = homeViewModel.mistral
     val workBuddy = homeViewModel.workBuddy
     val workBuddyAi = homeViewModel.workBuddyAi
     val cline = homeViewModel.cline
@@ -122,6 +125,7 @@ fun HomeScreen(
     val magpieWidgetState = magpieHomeEffects(magpie)
     val kimiCodeWidgetState = kimiCodeHomeEffects(kimiCode)
     val zhipuWidgetState = zhipuHomeEffects(zhipu)
+    val mistralWidgetState = mistralHomeEffects(mistral)
     val workBuddyBindings = sessionPlatformHomeEffects(workBuddy, settingsRepository, onRefreshPlatform)
     val workBuddyAiBindings =
         sessionPlatformHomeEffects(workBuddyAi, settingsRepository, onRefreshPlatform)
@@ -202,6 +206,12 @@ fun HomeScreen(
         PlatformIds.ZHIPU -> zhipu.summaryLabel(
             resources = resources,
             widgetState = zhipuWidgetState,
+            loadingMsg = msgLoadingBalance,
+            reauthMsg = msgNeedsReauth,
+        )
+        PlatformIds.MISTRAL -> mistral.summaryLabel(
+            resources = resources,
+            widgetState = mistralWidgetState,
             loadingMsg = msgLoadingBalance,
             reauthMsg = msgNeedsReauth,
         )
@@ -363,6 +373,10 @@ fun HomeScreen(
                     )
                     PlatformIds.ZHIPU -> ZhipuHomeContent(
                         state = zhipu,
+                        onRefreshPlatform = onRefreshPlatform,
+                    )
+                    PlatformIds.MISTRAL -> MistralHomeContent(
+                        state = mistral,
                         onRefreshPlatform = onRefreshPlatform,
                     )
                     PlatformIds.WORKBUDDY -> SessionPlatformHomeContent(

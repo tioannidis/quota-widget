@@ -138,6 +138,7 @@ internal fun UsagePercentSuccessBlock(
         PlatformIds.CODEX,
         PlatformIds.KIMI_CODE,
         PlatformIds.ZHIPU,
+        PlatformIds.MISTRAL,
         -> resolveCodexUsageSummaryWindowKind(snapshot.windows, windowKind) ?: windowKind
         in PlatformIds.sessionPlatforms ->
             resolveCodexUsageSummaryWindowKind(snapshot.windows, windowKind) ?: windowKind
@@ -390,6 +391,7 @@ private fun shouldShowCircularProgress(
         PlatformIds.CODEX,
         PlatformIds.KIMI_CODE,
         PlatformIds.ZHIPU,
+        PlatformIds.MISTRAL,
         -> resolveCodexUsageSummaryWindowKind(snapshot.windows, windowKind) ?: windowKind
         in PlatformIds.sessionPlatforms ->
             resolveCodexUsageSummaryWindowKind(snapshot.windows, windowKind) ?: windowKind

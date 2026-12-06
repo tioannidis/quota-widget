@@ -27,6 +27,7 @@ class HomeViewModel(
     val magpie = MagpieHomeState(settingsRepository)
     val kimiCode = KimiCodeHomeState(settingsRepository)
     val zhipu = ZhipuHomeState(settingsRepository)
+    val mistral = MistralHomeState(settingsRepository)
     val workBuddy = SessionPlatformHomeState(settingsRepository, PlatformIds.WORKBUDDY)
     val workBuddyAi = SessionPlatformHomeState(settingsRepository, PlatformIds.WORKBUDDY_AI)
     val cline = SessionPlatformHomeState(settingsRepository, PlatformIds.CLINE)
@@ -68,6 +69,7 @@ class HomeViewModel(
             magpie.applyLoaded(settingsRepository.getMagpieSettings())
             kimiCode.applyLoaded(settingsRepository.getKimiCodeSettings())
             zhipu.applyLoaded(settingsRepository.getZhipuSettings())
+            mistral.applyLoaded(settingsRepository.getMistralSettings())
             workBuddy.applyPersisted(settingsRepository.getSessionSettings(PlatformIds.WORKBUDDY))
             workBuddyAi.applyPersisted(
                 settingsRepository.getSessionSettings(PlatformIds.WORKBUDDY_AI),
@@ -92,6 +94,7 @@ class HomeViewModel(
         PlatformIds.MAGPIE -> magpie.isConfigured
         PlatformIds.KIMI_CODE -> kimiCode.isConfigured
         PlatformIds.ZHIPU -> zhipu.isConfigured
+        PlatformIds.MISTRAL -> mistral.isConfigured
         PlatformIds.WORKBUDDY -> workBuddy.isConfigured
         PlatformIds.WORKBUDDY_AI -> workBuddyAi.isConfigured
         PlatformIds.CLINE -> cline.isConfigured
@@ -109,6 +112,7 @@ class HomeViewModel(
             PlatformIds.MAGPIE -> magpie.discardDrafts()
             PlatformIds.KIMI_CODE -> kimiCode.discardDrafts()
             PlatformIds.ZHIPU -> zhipu.discardDrafts()
+            PlatformIds.MISTRAL -> mistral.discardDrafts()
             PlatformIds.WORKBUDDY -> workBuddy.discardDrafts()
             PlatformIds.WORKBUDDY_AI -> workBuddyAi.discardDrafts()
             PlatformIds.CLINE -> cline.discardDrafts()

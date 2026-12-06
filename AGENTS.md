@@ -4,7 +4,7 @@
 
 ## 项目概览
 
-多平台 API 余额桌面小组件（Android）；当前支持 DeepSeek、OpenCode Go、Codex、NewAPI、Magpie、Kimi Code、Zhipu Coding Plan、WorkBuddy / WorkBuddy 国际版、Cline Pass、Command Code、Antigravity。
+多平台 API 余额桌面小组件（Android）；当前支持 DeepSeek、OpenCode Go、Codex、NewAPI、Magpie、Kimi Code、Zhipu Coding Plan、Mistral、WorkBuddy / WorkBuddy 国际版、Cline Pass、Command Code、Antigravity。
 
 
 | 项       | 值                                          |

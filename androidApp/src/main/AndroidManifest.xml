@@ -459,5 +459,41 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/zhipu_widget_overview_info" />
         </receiver>
+
+        <receiver
+            android:name=".widget.MistralWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_mistral_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mistral_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MistralCompactWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_mistral_compact_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mistral_widget_compact_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MistralOverviewWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_mistral_overview_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/mistral_widget_overview_info" />
+        </receiver>
     </application>
 </manifest>

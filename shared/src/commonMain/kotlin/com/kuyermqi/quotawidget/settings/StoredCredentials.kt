@@ -40,7 +40,7 @@ fun isPlatformConfiguredWithStoredCredentials(
     PlatformIds.CODEX ->
         presence.hasAccessToken && presence.hasRefreshToken && presence.hasAccountId
     PlatformIds.NEW_API, PlatformIds.MAGPIE -> presence.hasBaseUrl && presence.hasApiKey
-    PlatformIds.KIMI_CODE, PlatformIds.ZHIPU -> presence.hasApiKey
+    PlatformIds.KIMI_CODE, PlatformIds.ZHIPU, PlatformIds.MISTRAL -> presence.hasApiKey
     PlatformIds.WORKBUDDY, PlatformIds.WORKBUDDY_AI ->
         presence.hasAccessToken && presence.hasRefreshToken
     PlatformIds.CLINE ->

@@ -25,6 +25,7 @@ object PlatformIds {
     const val CLINE = "cline"
     const val COMMAND_CODE = "command_code"
     const val ANTIGRAVITY = "antigravity"
+    const val MISTRAL = "mistral"
 
     /** Platforms whose login state is kept in one generic [SessionPlatformSettings]. */
     val sessionPlatforms: List<String> = listOf(
@@ -86,6 +87,10 @@ object PlatformRegistry {
         object : QuotaPlatform {
             override val id = PlatformIds.ANTIGRAVITY
             override val displayName = "Antigravity"
+        },
+        object : QuotaPlatform {
+            override val id = PlatformIds.MISTRAL
+            override val displayName = "Mistral"
         },
     ).sortedBy { it.displayName.lowercase() }
 

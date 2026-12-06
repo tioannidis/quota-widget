@@ -18,6 +18,7 @@ internal suspend fun shouldSkipRefreshForDebugFake(
         PlatformIds.MAGPIE -> listOf(repo.getMagpieSettings().apiKey)
         PlatformIds.KIMI_CODE -> listOf(repo.getKimiCodeSettings().apiKey)
         PlatformIds.ZHIPU -> listOf(repo.getZhipuSettings().apiKey)
+        PlatformIds.MISTRAL -> listOf(repo.getMistralSettings().apiKey)
         in PlatformIds.sessionPlatforms -> repo.getSessionSettings(platformId).let {
             listOf(it.apiKey, it.accessToken, it.refreshToken)
         }

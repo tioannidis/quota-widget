@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pixel "M" mark in the Mistral brand gradient (yellow top to red bottom). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFD800"
+        android:pathData="M0,0h4v4h-4z M20,0h4v4h-4z" />
+    <path
+        android:fillColor="#FFCE00"
+        android:pathData="M0,4h4v4h-4z M4,4h4v4h-4z M16,4h4v4h-4z M20,4h4v4h-4z" />
+    <path
+        android:fillColor="#FFAF00"
+        android:pathData="M0,8h4v4h-4z M8,8h4v4h-4z M12,8h4v4h-4z M20,8h4v4h-4z" />
+    <path
+        android:fillColor="#FF8205"
+        android:pathData="M0,12h4v4h-4z M20,12h4v4h-4z" />
+    <path
+        android:fillColor="#FA500F"
+        android:pathData="M0,16h4v4h-4z M20,16h4v4h-4z" />
+    <path
+        android:fillColor="#E10500"
+        android:pathData="M0,20h4v4h-4z M20,20h4v4h-4z" />
+</vector>

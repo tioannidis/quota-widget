@@ -46,6 +46,12 @@ class UsageDisplayPrefsKeyTest {
                 "zhipu_usage_progress_style",
                 "zhipu_usage_reset_style",
             ),
+            PlatformIds.MISTRAL to listOf(
+                "mistral_widget_window",
+                "mistral_usage_display",
+                "mistral_usage_progress_style",
+                "mistral_usage_reset_style",
+            ),
         )
         val fields = UsageDisplayPrefField.entries
         for ((platformId, names) in expected) {
@@ -151,5 +157,6 @@ class UsageDisplayPrefsKeyTest {
         assertEquals(UsageWindowKind.MONTHLY, defaultUsageWindowKind(PlatformIds.WORKBUDDY_AI))
         assertEquals(UsageWindowKind.ROLLING, defaultUsageWindowKind(PlatformIds.CLINE))
         assertEquals(UsageWindowKind.ROLLING, defaultUsageWindowKind(PlatformIds.MAGPIE))
+        assertEquals(UsageWindowKind.MONTHLY, defaultUsageWindowKind(PlatformIds.MISTRAL))
     }
 }

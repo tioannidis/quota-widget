@@ -148,6 +148,9 @@ object WidgetGlanceState {
         Target(ZhipuWidget(), ZhipuWidget::class.java, PlatformIds.ZHIPU),
         Target(ZhipuCompactWidget(), ZhipuCompactWidget::class.java, PlatformIds.ZHIPU),
         Target(ZhipuOverviewWidget(), ZhipuOverviewWidget::class.java, PlatformIds.ZHIPU),
+        Target(MistralWidget(), MistralWidget::class.java, PlatformIds.MISTRAL),
+        Target(MistralCompactWidget(), MistralCompactWidget::class.java, PlatformIds.MISTRAL),
+        Target(MistralOverviewWidget(), MistralOverviewWidget::class.java, PlatformIds.MISTRAL),
         Target(WorkBuddyWidget(), WorkBuddyWidget::class.java, PlatformIds.WORKBUDDY),
         Target(
             WorkBuddyCompactWidget(),
@@ -355,6 +358,14 @@ object WidgetGlanceState {
     fun Preferences.toZhipuUsageProgressStyle(): UsageProgressStyle = cardPrefs(PlatformIds.ZHIPU).usageProgressStyle
 
     fun Preferences.toZhipuUsageResetStyle(): UsageResetStyle = cardPrefs(PlatformIds.ZHIPU).usageResetStyle
+
+    fun Preferences.toMistralUsageWindowKind(): UsageWindowKind = cardPrefs(PlatformIds.MISTRAL).windowKind
+
+    fun Preferences.toMistralUsageDisplayMode(): UsageDisplayMode = cardPrefs(PlatformIds.MISTRAL).usageDisplayMode
+
+    fun Preferences.toMistralUsageProgressStyle(): UsageProgressStyle = cardPrefs(PlatformIds.MISTRAL).usageProgressStyle
+
+    fun Preferences.toMistralUsageResetStyle(): UsageResetStyle = cardPrefs(PlatformIds.MISTRAL).usageResetStyle
 
     fun Preferences.toSessionUsageWindowKind(platformId: String): UsageWindowKind = cardPrefs(platformId).windowKind
 

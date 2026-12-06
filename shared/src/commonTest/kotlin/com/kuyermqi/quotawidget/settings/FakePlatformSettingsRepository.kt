@@ -21,6 +21,7 @@ class FakePlatformSettingsRepository(
     magpie: MagpieSettings = MagpieSettings(),
     kimiCode: KimiCodeSettings = KimiCodeSettings(),
     zhipu: ZhipuSettings = ZhipuSettings(),
+    mistral: MistralSettings = MistralSettings(),
     sessionSettings: Map<String, SessionPlatformSettings> = emptyMap(),
     widgetStates: Map<String, WidgetDisplayState> = emptyMap(),
 ) : PlatformSettingsRepository {
@@ -31,6 +32,7 @@ class FakePlatformSettingsRepository(
     private val magpieFlow = MutableStateFlow(magpie)
     private val kimiCodeFlow = MutableStateFlow(kimiCode)
     private val zhipuFlow = MutableStateFlow(zhipu)
+    private val mistralFlow = MutableStateFlow(mistral)
     private val sessionFlows = mutableMapOf<String, MutableStateFlow<SessionPlatformSettings>>()
         .apply {
             for (platformId in PlatformIds.sessionPlatforms) {
@@ -60,6 +62,9 @@ class FakePlatformSettingsRepository(
         ),
         PlatformIds.ZHIPU to MutableStateFlow(
             widgetStates[PlatformIds.ZHIPU] ?: WidgetDisplayState.NotConfigured,
+        ),
+        PlatformIds.MISTRAL to MutableStateFlow(
+            widgetStates[PlatformIds.MISTRAL] ?: WidgetDisplayState.NotConfigured,
         ),
     )
     private val refreshPhases = mutableMapOf<String, RefreshIconPhase>()
@@ -226,6 +231,26 @@ class FakePlatformSettingsRepository(
         widgetFlow(PlatformIds.ZHIPU).value = WidgetDisplayState.NotConfigured
     }
 
+    override fun observeMistralSettings(): Flow<MistralSettings> = mistralFlow.asStateFlow()
+    override suspend fun getMistralSettings(): MistralSettings = mistralFlow.value
+    override suspend fun saveMistralSettings(settings: MistralSettings) {
+        mistralFlow.value = settings
+        if (!settings.isConfigured) {
+            widgetFlow(PlatformIds.MISTRAL).value = WidgetDisplayState.NotConfigured
+        }
+    }
+
+    override suspend fun clearMistralSettings() {
+        val current = mistralFlow.value
+        mistralFlow.value = MistralSettings(
+            widgetWindowKind = current.widgetWindowKind,
+            usageDisplayMode = current.usageDisplayMode,
+            usageProgressStyle = current.usageProgressStyle,
+            usageResetStyle = current.usageResetStyle,
+        )
+        widgetFlow(PlatformIds.MISTRAL).value = WidgetDisplayState.NotConfigured
+    }
+
     override fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings> =
         sessionFlow(platformId).asStateFlow()
 
@@ -280,6 +305,7 @@ class FakePlatformSettingsRepository(
                 PlatformIds.MAGPIE -> magpieFlow.value.isConfigured
                 PlatformIds.KIMI_CODE -> kimiCodeFlow.value.isConfigured
                 PlatformIds.ZHIPU -> zhipuFlow.value.isConfigured
+                PlatformIds.MISTRAL -> mistralFlow.value.isConfigured
                 in PlatformIds.sessionPlatforms ->
                     sessionFlow(platformId).value.isConfiguredFor(platformId)
                 else -> false
@@ -335,6 +361,14 @@ class FakePlatformSettingsRepository(
             )
         }
         PlatformIds.ZHIPU -> zhipuFlow.value.let { settings ->
+            WidgetCardSettings(
+                usageDisplayMode = settings.usageDisplayMode,
+                usageProgressStyle = settings.usageProgressStyle,
+                windowKind = settings.widgetWindowKind,
+                usageResetStyle = settings.usageResetStyle,
+            )
+        }
+        PlatformIds.MISTRAL -> mistralFlow.value.let { settings ->
             WidgetCardSettings(
                 usageDisplayMode = settings.usageDisplayMode,
                 usageProgressStyle = settings.usageProgressStyle,

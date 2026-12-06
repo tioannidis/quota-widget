@@ -22,5 +22,6 @@ internal fun providerLogo(platformId: String): ProviderLogo? = when (platformId)
     PlatformIds.CLINE -> ProviderLogo(R.drawable.ic_provider_cline, monochrome = true)
     PlatformIds.COMMAND_CODE -> ProviderLogo(R.drawable.ic_provider_commandcode, monochrome = true)
     PlatformIds.ANTIGRAVITY -> ProviderLogo(R.drawable.ic_provider_antigravity)
+    PlatformIds.MISTRAL -> ProviderLogo(R.drawable.ic_provider_mistral)
     else -> null
 }

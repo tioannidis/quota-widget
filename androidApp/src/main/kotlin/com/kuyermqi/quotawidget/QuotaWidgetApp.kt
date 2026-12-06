@@ -15,12 +15,14 @@ import com.kuyermqi.quotawidget.deepseek.createHttpClient
 import com.kuyermqi.quotawidget.kimi.KimiCodeUsageClient
 import com.kuyermqi.quotawidget.locale.AppLocale
 import com.kuyermqi.quotawidget.magpie.MagpieQuotaClient
+import com.kuyermqi.quotawidget.mistral.MistralBillingClient
 import com.kuyermqi.quotawidget.newapi.NewApiUsageClient
 import com.kuyermqi.quotawidget.opencode.OpenCodeGoClient
 import com.kuyermqi.quotawidget.provider.CodexQuotaProvider
 import com.kuyermqi.quotawidget.provider.DeepSeekQuotaProvider
 import com.kuyermqi.quotawidget.provider.KimiCodeQuotaProvider
 import com.kuyermqi.quotawidget.provider.MagpieQuotaProvider
+import com.kuyermqi.quotawidget.provider.MistralQuotaProvider
 import com.kuyermqi.quotawidget.provider.NewApiQuotaProvider
 import com.kuyermqi.quotawidget.provider.OpenCodeGoQuotaProvider
 import com.kuyermqi.quotawidget.provider.ZhipuQuotaProvider
@@ -95,6 +97,7 @@ class QuotaWidgetApp : Application() {
                 MagpieQuotaProvider(MagpieQuotaClient(httpClient)),
                 KimiCodeQuotaProvider(KimiCodeUsageClient(httpClient)),
                 ZhipuQuotaProvider(ZhipuUsageClient(httpClient)),
+                MistralQuotaProvider(MistralBillingClient(httpClient)),
             ) + sessionQuotaProviders(httpClient),
             shouldSkipRefresh = { platformId ->
                 shouldSkipRefreshForDebugFake(settingsRepository, platformId)

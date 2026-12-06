@@ -22,16 +22,17 @@ import com.kuyermqi.quotawidget.domain.availableUsageWindowKinds
 import com.kuyermqi.quotawidget.domain.presentUsageOverviewWindowKinds
 
 /**
- * API-key based usage platform editor (Kimi Code, Zhipu Coding Plan):
- * key, domestic/overseas site, widget window and display prefs.
+ * API-key based usage platform editor (Kimi Code, Zhipu Coding Plan, Mistral):
+ * key, optional domestic/overseas site, widget window and display prefs.
+ * Platforms without a region switch (Mistral) omit [region] / [onRegionChange] / [regionHint].
  */
 @Composable
 fun ColumnScope.ApiKeyUsageConfigContent(
     apiKey: String,
     onApiKeyChange: (String) -> Unit,
     apiKeyHint: String,
-    region: ServiceRegion,
-    onRegionChange: (ServiceRegion) -> Unit,
+    region: ServiceRegion? = null,
+    onRegionChange: ((ServiceRegion) -> Unit)? = null,
     windows: List<QuotaWindow>,
     widgetWindowKind: UsageWindowKind,
     onWidgetWindowKindChange: (UsageWindowKind) -> Unit,
@@ -41,7 +42,7 @@ fun ColumnScope.ApiKeyUsageConfigContent(
     onUsageProgressStyleChange: (UsageProgressStyle) -> Unit,
     usageResetStyle: UsageResetStyle,
     onUsageResetStyleChange: (UsageResetStyle) -> Unit,
-    regionHint: String,
+    regionHint: String = "",
     isDirty: Boolean,
     isSaving: Boolean,
     saveError: String?,
@@ -57,33 +58,37 @@ fun ColumnScope.ApiKeyUsageConfigContent(
             supportingText = apiKeyHint,
             enabled = !isSaving,
         )
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = stringResource(R.string.service_region_label),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        val labelCn = stringResource(R.string.service_region_cn)
-        val labelGlobal = stringResource(R.string.service_region_global)
-        SegmentedOptionRow(
-            options = ServiceRegion.entries,
-            selectedOption = region,
-            labelOf = { option ->
-                when (option) {
-                    ServiceRegion.CN -> labelCn
-                    ServiceRegion.GLOBAL -> labelGlobal
-                }
-            },
-            onOptionSelected = onRegionChange,
-            enabled = !isSaving,
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Text(
-            text = regionHint,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (region != null && onRegionChange != null) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.service_region_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            val labelCn = stringResource(R.string.service_region_cn)
+            val labelGlobal = stringResource(R.string.service_region_global)
+            SegmentedOptionRow(
+                options = ServiceRegion.entries,
+                selectedOption = region,
+                labelOf = { option ->
+                    when (option) {
+                        ServiceRegion.CN -> labelCn
+                        ServiceRegion.GLOBAL -> labelGlobal
+                    }
+                },
+                onOptionSelected = onRegionChange,
+                enabled = !isSaving,
+            )
+            if (regionHint.isNotBlank()) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = regionHint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
     Spacer(modifier = Modifier.height(12.dp))
 

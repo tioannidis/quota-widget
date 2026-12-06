@@ -14,6 +14,7 @@ class PlatformRegistryTest {
         assertNotNull(PlatformRegistry.find(PlatformIds.MAGPIE))
         assertNotNull(PlatformRegistry.find(PlatformIds.KIMI_CODE))
         assertNotNull(PlatformRegistry.find(PlatformIds.ZHIPU))
+        assertNotNull(PlatformRegistry.find(PlatformIds.MISTRAL))
         assertEquals("DeepSeek", PlatformRegistry.displayName(PlatformIds.DEEPSEEK))
         assertEquals("OpenCode Go", PlatformRegistry.displayName(PlatformIds.OPENCODE_GO))
         assertEquals("Codex", PlatformRegistry.displayName(PlatformIds.CODEX))
@@ -22,6 +23,7 @@ class PlatformRegistryTest {
         assertEquals("Kimi Code", PlatformRegistry.displayName(PlatformIds.KIMI_CODE))
         assertEquals("Zhipu", PlatformRegistry.displayName(PlatformIds.ZHIPU))
         assertEquals("Zhipu GLM", PlatformRegistry.find(PlatformIds.ZHIPU)?.homeListName)
+        assertEquals("Mistral", PlatformRegistry.displayName(PlatformIds.MISTRAL))
     }
 
     @Test

@@ -36,7 +36,7 @@
 
 ## Features
 
-- **Multi-Provider Monitoring**: Track account balances and subscription usage windows across DeepSeek, OpenCode Go, Codex, NewAPI, Magpie, Kimi Code, Zhipu Coding Plan, WorkBuddy, WorkBuddy International, Cline Pass, Command Code, and Antigravity.
+- **Multi-Provider Monitoring**: Track account balances and subscription usage windows across DeepSeek, OpenCode Go, Codex, NewAPI, Magpie, Kimi Code, Zhipu Coding Plan, Mistral, WorkBuddy, WorkBuddy International, Cline Pass, Command Code, and Antigravity.
 - **Flexible Widget Layouts**: Choose from Standard, Compact, and Overview layouts with customizable used/remaining values, progress bar styles, reset time indicators, and live in-app previews.
 - **Reliable Background Refresh**: Automatically updates via WorkManager at configurable intervals (15 minutes to 24 hours), alongside one-tap manual refresh directly from any widget.
 - **Encrypted Credential Storage**: API keys and session tokens are encrypted with Google Tink before being persisted in DataStore Preferences.
@@ -105,6 +105,15 @@
 
 - **Displays**: Per-provider subscription allowances on a self-hosted Magpie gateway (5-hour, weekly, and monthly; aggregates multiple accounts per provider; selectable provider, defaulting to the first returned)
 - **Configuration**: Gateway URL and gateway API key
+- **Widgets**: Standard · Compact · Overview
+
+</details>
+
+<details>
+<summary><strong>Mistral</strong></summary>
+
+- **Displays**: Monthly subscription API budget (used or remaining) from La Plateforme, with reset time
+- **Configuration**: API key (needs permission to read organization usage)
 - **Widgets**: Standard · Compact · Overview
 
 </details>

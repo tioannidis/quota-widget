@@ -39,6 +39,12 @@
     <string name="widget_zhipu_compact_description">Show Zhipu Coding Plan quota percentage on one line</string>
     <string name="widget_zhipu_overview_label">Zhipu Usage Overview</string>
     <string name="widget_zhipu_overview_description">View 5-hour and weekly Zhipu Coding Plan quota percentages together</string>
+    <string name="widget_mistral_label">Mistral Usage</string>
+    <string name="widget_mistral_description">Show Mistral subscription API quota percentage; resets monthly</string>
+    <string name="widget_mistral_compact_label">Mistral Usage</string>
+    <string name="widget_mistral_compact_description">Show Mistral subscription API quota percentage on one line</string>
+    <string name="widget_mistral_overview_label">Mistral Usage Overview</string>
+    <string name="widget_mistral_overview_description">View the monthly Mistral subscription API quota</string>
     <string name="widget_magpie_overview_label">Magpie Usage Overview</string>
     <string name="widget_magpie_overview_description">View the selected Magpie gateway provider\'s 5-hour, weekly, and monthly allowances together</string>
     <string name="widget_loading">Loading…</string>
@@ -50,6 +56,7 @@
     <string name="platform_name_kimi_code">Kimi Code</string>
     <string name="platform_name_zhipu">Zhipu</string>
     <string name="platform_name_zhipu_glm" translatable="false">Zhipu GLM</string>
+    <string name="platform_name_mistral" translatable="false">Mistral</string>
     <string name="widget_preview_sample_balance">$12.50</string>
     <string name="widget_preview_sample_percent">42%</string>
     <string name="widget_preview_sample_percent_rolling">19%</string>
@@ -204,6 +211,8 @@
     <string name="kimi_code_invalid_key">The Kimi Code API key is invalid or expired. Check your configuration.</string>
     <string name="zhipu_api_key_hint">A plan API key created on the Zhipu Coding Plan page (use a team key for team plans)</string>
     <string name="zhipu_invalid_key">The Zhipu API key is invalid or expired. Check your configuration.</string>
+    <string name="mistral_api_key_hint">A Mistral API key from console.mistral.ai (La Plateforme) with permission to read organization usage</string>
+    <string name="mistral_invalid_key">The Mistral API key is invalid, expired, or lacks the usage permission. Check your configuration.</string>
     <string name="widget_fetch_failed">Fetch failed</string>
     <string name="widget_error_session_expired">Session expired. Sign in again.</string>
     <string name="widget_error_quota_unavailable">The platform returned no quota data</string>
