@@ -39,6 +39,12 @@
     <string name="widget_zhipu_compact_description">單行顯示 Zhipu Coding Plan 配額百分比</string>
     <string name="widget_zhipu_overview_label">Zhipu 使用情況總覽</string>
     <string name="widget_zhipu_overview_description">同時查看 5 小時與每週的 Zhipu Coding Plan 配額百分比</string>
+    <string name="widget_mistral_label">Mistral 用量</string>
+    <string name="widget_mistral_description">顯示 Mistral 訂閱的 API 配額百分比；每月重置</string>
+    <string name="widget_mistral_compact_label">Mistral 用量</string>
+    <string name="widget_mistral_compact_description">在一行內顯示 Mistral 訂閱的 API 配額百分比</string>
+    <string name="widget_mistral_overview_label">Mistral 用量概覽</string>
+    <string name="widget_mistral_overview_description">檢視 Mistral 訂閱的月度 API 配額</string>
     <string name="widget_magpie_overview_label">Magpie 使用情況總覽</string>
     <string name="widget_magpie_overview_description">同時查看 Magpie 閘道所選供應商的 5 小時、每週與每月額度</string>
     <string name="widget_loading">載入中…</string>
@@ -203,6 +209,8 @@
     <string name="kimi_code_invalid_key">Kimi Code API Key 無效或已失效，請檢查設定</string>
     <string name="zhipu_api_key_hint">在 Zhipu 編程方案頁面建立的方案 API Key（團隊版請使用團隊 Key）</string>
     <string name="zhipu_invalid_key">Zhipu API Key 無效或已失效，請檢查設定</string>
+    <string name="mistral_api_key_hint">來自 console.mistral.ai（La Plateforme）且具有讀取組織用量權限的 Mistral API 金鑰</string>
+    <string name="mistral_invalid_key">Mistral API 金鑰無效、已過期或缺少用量權限。請檢查設定。</string>
     <string name="widget_fetch_failed">取得失敗</string>
     <string name="widget_error_session_expired">登入已過期，請重新登入</string>
     <string name="widget_error_quota_unavailable">平台未回傳可顯示的額度資料</string>

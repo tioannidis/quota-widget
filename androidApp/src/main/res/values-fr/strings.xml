@@ -39,6 +39,12 @@
     <string name="widget_zhipu_compact_description">Afficher le pourcentage de quota de Zhipu Coding Plan sur une ligne</string>
     <string name="widget_zhipu_overview_label">Vue d\'ensemble de Zhipu</string>
     <string name="widget_zhipu_overview_description">Afficher ensemble les pourcentages de quota de 5 heures et hebdomadaire de Zhipu Coding Plan</string>
+    <string name="widget_mistral_label">Utilisation Mistral</string>
+    <string name="widget_mistral_description">Afficher le pourcentage du quota API de l\'abonnement Mistral ; réinitialisation mensuelle</string>
+    <string name="widget_mistral_compact_label">Utilisation Mistral</string>
+    <string name="widget_mistral_compact_description">Afficher le pourcentage du quota API de l\'abonnement Mistral sur une ligne</string>
+    <string name="widget_mistral_overview_label">Vue d\'ensemble de l\'utilisation Mistral</string>
+    <string name="widget_mistral_overview_description">Voir le quota API mensuel de l\'abonnement Mistral</string>
     <string name="widget_magpie_overview_label">Vue d\'ensemble de Magpie</string>
     <string name="widget_magpie_overview_description">Afficher ensemble les quotas de 5 heures, hebdomadaire et mensuel du fournisseur Magpie sélectionné</string>
     <string name="widget_loading">Chargement…</string>
@@ -203,6 +209,8 @@
     <string name="kimi_code_invalid_key">La clé API Kimi Code est invalide ou a expiré. Vérifiez la configuration.</string>
     <string name="zhipu_api_key_hint">Une clé API de formule créée sur la page Zhipu Coding Plan (utilisez une clé d\'équipe pour les formules d\'équipe)</string>
     <string name="zhipu_invalid_key">La clé API Zhipu est invalide ou a expiré. Vérifiez la configuration.</string>
+    <string name="mistral_api_key_hint">Une clé API Mistral de console.mistral.ai (La Plateforme) avec la permission de lire l\'usage de l\'organisation</string>
+    <string name="mistral_invalid_key">La clé API Mistral est invalide, expirée ou ne dispose pas de la permission d\'usage. Vérifiez votre configuration.</string>
     <string name="widget_fetch_failed">Échec de la récupération</string>
     <string name="widget_error_session_expired">Session expirée. Veuillez vous reconnecter.</string>
     <string name="widget_error_quota_unavailable">La plateforme n\'a renvoyé aucune donnée de quota</string>

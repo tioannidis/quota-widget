@@ -138,13 +138,6 @@ internal fun ZhipuSettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDispl
     usageResetStyle = usageResetStyle,
 )
 
-internal fun MistralSettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDisplayPrefs(
-    windowKind = widgetWindowKind,
-    usageDisplayMode = usageDisplayMode,
-    usageProgressStyle = usageProgressStyle,
-    usageResetStyle = usageResetStyle,
-)
-
 internal fun SessionPlatformSettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDisplayPrefs(
     windowKind = widgetWindowKind,
     usageDisplayMode = usageDisplayMode,

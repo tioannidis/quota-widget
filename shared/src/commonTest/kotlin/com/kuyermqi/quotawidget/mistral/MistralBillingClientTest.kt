@@ -112,7 +112,7 @@ class MistralBillingClientTest {
         assertEquals(RESET_AT_EPOCH_MS, parseIso8601EpochMs("2026-12-01T00:00:00Z"))
         assertEquals(RESET_AT_EPOCH_MS, parseIso8601EpochMs("2026-12-01T00:00:00+00:00"))
         assertEquals(RESET_AT_EPOCH_MS, parseIso8601EpochMs("2026-12-01T01:00:00+01:00"))
-        assertEquals(RESET_AT_EPOCH_MS - 5L * 3_600_000L, parseIso8601EpochMs("2026-11-30T19:00:00-05:00"))
+        assertEquals(RESET_AT_EPOCH_MS + 5L * 3_600_000L, parseIso8601EpochMs("2026-12-01T00:00:00-05:00"))
         assertEquals(RESET_AT_EPOCH_MS + 500L, parseIso8601EpochMs("2026-12-01T00:00:00.500Z"))
         assertEquals(RESET_AT_EPOCH_MS, parseIso8601EpochMs("2026-12-01 00:00:00Z"))
     }

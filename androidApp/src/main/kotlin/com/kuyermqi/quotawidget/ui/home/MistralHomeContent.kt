@@ -1,3 +1,5 @@
+@file:Suppress("MatchingDeclarationName")
+
 package com.kuyermqi.quotawidget.ui.home
 
 import android.content.res.Resources
@@ -140,6 +142,7 @@ fun mistralHomeEffects(state: MistralHomeState): WidgetDisplayState {
     return observed
 }
 
+@Suppress("FunctionNaming")
 @Composable
 fun ColumnScope.MistralHomeContent(
     state: MistralHomeState,

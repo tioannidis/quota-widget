@@ -26,6 +26,7 @@ import com.kuyermqi.quotawidget.domain.presentUsageOverviewWindowKinds
  * key, optional domestic/overseas site, widget window and display prefs.
  * Platforms without a region switch (Mistral) omit [region] / [onRegionChange] / [regionHint].
  */
+@Suppress("LongParameterList", "FunctionNaming")
 @Composable
 fun ColumnScope.ApiKeyUsageConfigContent(
     apiKey: String,

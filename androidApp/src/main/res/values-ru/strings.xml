@@ -39,6 +39,12 @@
     <string name="widget_zhipu_compact_description">Показывать процент квоты Zhipu Coding Plan в одной строке</string>
     <string name="widget_zhipu_overview_label">Обзор использования Zhipu</string>
     <string name="widget_zhipu_overview_description">Показывать проценты квоты Zhipu Coding Plan за 5 часов и неделю</string>
+    <string name="widget_mistral_label">Использование Mistral</string>
+    <string name="widget_mistral_description">Показывает процент квоты API подписки Mistral; сбрасывается ежемесячно</string>
+    <string name="widget_mistral_compact_label">Использование Mistral</string>
+    <string name="widget_mistral_compact_description">Показывает процент квоты API подписки Mistral в одну строку</string>
+    <string name="widget_mistral_overview_label">Обзор использования Mistral</string>
+    <string name="widget_mistral_overview_description">Показать месячную квоту API подписки Mistral</string>
     <string name="widget_magpie_overview_label">Обзор использования Magpie</string>
     <string name="widget_magpie_overview_description">Показывать квоты выбранного провайдера Magpie за 5 часов, неделю и месяц</string>
     <string name="widget_loading">Загрузка…</string>
@@ -203,6 +209,8 @@
     <string name="kimi_code_invalid_key">API-ключ Kimi Code недействителен или истёк. Проверьте настройки.</string>
     <string name="zhipu_api_key_hint">API-ключ тарифа, созданный на странице Zhipu Coding Plan (для командных тарифов используйте командный ключ)</string>
     <string name="zhipu_invalid_key">API-ключ Zhipu недействителен или истёк. Проверьте настройки.</string>
+    <string name="mistral_api_key_hint">API-ключ Mistral с console.mistral.ai (La Plateforme) с правом чтения использования организации</string>
+    <string name="mistral_invalid_key">API-ключ Mistral недействителен, истёк или не имеет разрешения на использование. Проверьте настройки.</string>
     <string name="widget_fetch_failed">Ошибка получения</string>
     <string name="widget_error_session_expired">Сеанс истёк. Войдите снова.</string>
     <string name="widget_error_quota_unavailable">Платформа не вернула данные о квоте</string>

@@ -55,33 +55,17 @@ class MistralBillingClient(
                 accept(ContentType.Application.Json)
             }
         } catch (e: ResponseException) {
-            val status = e.response.status
-            when (status) {
-                HttpStatusCode.Unauthorized,
-                HttpStatusCode.Forbidden,
-                -> throw SessionExpiredException(
-                    "Mistral API Key ungültig, abgelaufen oder ohne Nutzungsberechtigung",
-                )
-                HttpStatusCode.TooManyRequests -> throw HttpStatusException(
-                    statusCode = status.value,
-                    message = "Mistral Anfragen zu häufig, bitte später erneut versuchen",
-                    cause = e,
-                )
-                else -> throw HttpStatusException(
-                    statusCode = status.value,
-                    message = "Mistral Kontingent-Abfrage fehlgeschlagen: $status",
-                    cause = e,
-                )
-            }
+            throw e.toQuotaException()
         }
-        val body = response.bodyAsText()
-        if (body.isBlank()) {
-            throw IllegalStateException("Mistral Antwort leer")
-        }
+        return parseSnapshot(response.bodyAsText(), nowEpochMs)
+    }
+
+    private fun parseSnapshot(body: String, nowEpochMs: Long): QuotaSnapshot {
+        check(body.isNotBlank()) { "Mistral Antwort leer" }
         val envelope = try {
             json.decodeFromString(MistralBudgetEnvelope.serializer(), body)
         } catch (e: SerializationException) {
-            throw IllegalStateException("Mistral Antwort konnte nicht ausgewertet werden", e)
+            error("Mistral Antwort konnte nicht ausgewertet werden: ${e.message}")
         }
         val windows = toWindows(envelope, nowEpochMs)
         if (windows.isEmpty()) {
@@ -101,6 +85,9 @@ class MistralBillingClient(
 
     companion object {
         const val BUDGET_URL = "https://api.mistral.ai/v1/billing/budget"
+        private const val MIN_USAGE_PERCENT = 0.0
+        private const val MAX_USAGE_PERCENT = 100.0
+        private const val MS_PER_SECOND = 1_000L
 
         /**
          * Maps the plan budgets to a single monthly window: the API allowance is what an
@@ -110,22 +97,48 @@ class MistralBillingClient(
             envelope: MistralBudgetEnvelope,
             nowEpochMs: Long,
         ): List<QuotaWindow> {
-            val budget = envelope.apiBudget ?: envelope.vibeBudget ?: return emptyList()
-            val usedPercent = budget.usagePercentage ?: return emptyList()
-            return listOf(
-                QuotaWindow(
-                    kind = QuotaWindowKind.MONTHLY,
-                    usedPercent = usedPercent.coerceIn(0.0, 100.0),
-                    resetInSec = resetInSeconds(budget.resetAt, nowEpochMs),
-                ),
-            )
+            val budget = envelope.apiBudget ?: envelope.vibeBudget
+            val usedPercent = budget?.usagePercentage
+            return if (budget != null && usedPercent != null) {
+                listOf(
+                    QuotaWindow(
+                        kind = QuotaWindowKind.MONTHLY,
+                        usedPercent = usedPercent.coerceIn(MIN_USAGE_PERCENT, MAX_USAGE_PERCENT),
+                        resetInSec = resetInSeconds(budget.resetAt, nowEpochMs),
+                    ),
+                )
+            } else {
+                emptyList()
+            }
         }
 
         /** `reset_at` is ISO-8601; clamp clock skew to 0. */
         fun resetInSeconds(resetAt: String?, nowEpochMs: Long): Long? {
             val resetEpochMs = parseIso8601EpochMs(resetAt) ?: return null
-            return ((resetEpochMs - nowEpochMs) / 1_000L).coerceAtLeast(0L)
+            return ((resetEpochMs - nowEpochMs) / MS_PER_SECOND).coerceAtLeast(0L)
         }
+    }
+}
+
+/** Maps an HTTP failure to the shared failure vocabulary of the refresh pipeline. */
+private fun ResponseException.toQuotaException(): Exception {
+    val status = response.status
+    return when (status) {
+        HttpStatusCode.Unauthorized,
+        HttpStatusCode.Forbidden,
+        -> SessionExpiredException(
+            "Mistral API Key ungültig, abgelaufen oder ohne Nutzungsberechtigung",
+        )
+        HttpStatusCode.TooManyRequests -> HttpStatusException(
+            statusCode = status.value,
+            message = "Mistral Anfragen zu häufig, bitte später erneut versuchen",
+            cause = this,
+        )
+        else -> HttpStatusException(
+            statusCode = status.value,
+            message = "Mistral Kontingent-Abfrage fehlgeschlagen: $status",
+            cause = this,
+        )
     }
 }
 

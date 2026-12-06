@@ -359,11 +359,13 @@ object WidgetGlanceState {
 
     fun Preferences.toZhipuUsageResetStyle(): UsageResetStyle = cardPrefs(PlatformIds.ZHIPU).usageResetStyle
 
-    fun Preferences.toMistralUsageWindowKind(): UsageWindowKind = cardPrefs(PlatformIds.MISTRAL).windowKind
+    fun Preferences.toMistralUsageWindowKind(): UsageWindowKind =
+        cardPrefs(PlatformIds.MISTRAL).windowKind
 
     fun Preferences.toMistralUsageDisplayMode(): UsageDisplayMode = cardPrefs(PlatformIds.MISTRAL).usageDisplayMode
 
-    fun Preferences.toMistralUsageProgressStyle(): UsageProgressStyle = cardPrefs(PlatformIds.MISTRAL).usageProgressStyle
+    fun Preferences.toMistralUsageProgressStyle(): UsageProgressStyle =
+        cardPrefs(PlatformIds.MISTRAL).usageProgressStyle
 
     fun Preferences.toMistralUsageResetStyle(): UsageResetStyle = cardPrefs(PlatformIds.MISTRAL).usageResetStyle
 

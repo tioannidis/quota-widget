@@ -352,7 +352,15 @@ class AndroidPlatformSettingsRepository(
                     prefs[widgetStatusKey(PlatformIds.MISTRAL)] = StoredWidgetStatus.LOADING
                 }
             }
-            prefs.applyUsageDisplayPrefs(PlatformIds.MISTRAL, settings.toUsageDisplayPrefs())
+            prefs.applyUsageDisplayPrefs(
+                PlatformIds.MISTRAL,
+                UsageDisplayPrefs(
+                    windowKind = settings.widgetWindowKind,
+                    usageDisplayMode = settings.usageDisplayMode,
+                    usageProgressStyle = settings.usageProgressStyle,
+                    usageResetStyle = settings.usageResetStyle,
+                ),
+            )
         }
     }
 

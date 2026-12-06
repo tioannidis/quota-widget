@@ -39,6 +39,12 @@
     <string name="widget_zhipu_compact_description">Zhipu Coding Plan のクォータ割合を 1 行で表示</string>
     <string name="widget_zhipu_overview_label">Zhipu 使用状況の概要</string>
     <string name="widget_zhipu_overview_description">5 時間・毎週の Zhipu Coding Plan クォータ割合をまとめて表示</string>
+    <string name="widget_mistral_label">Mistral 使用量</string>
+    <string name="widget_mistral_description">Mistral サブスクリプションの API クォータ率を表示します（毎月リセット）</string>
+    <string name="widget_mistral_compact_label">Mistral 使用量</string>
+    <string name="widget_mistral_compact_description">Mistral サブスクリプションの API クォータ率を1行で表示します</string>
+    <string name="widget_mistral_overview_label">Mistral 使用状況の概要</string>
+    <string name="widget_mistral_overview_description">Mistral サブスクリプションの月次 API クォータを表示します</string>
     <string name="widget_magpie_overview_label">Magpie 使用状況の概要</string>
     <string name="widget_magpie_overview_description">Magpie ゲートウェイで選択したプロバイダーの 5 時間・毎週・毎月の枠をまとめて表示</string>
     <string name="widget_loading">読み込み中…</string>
@@ -203,6 +209,8 @@
     <string name="kimi_code_invalid_key">Kimi Code API キーが無効または期限切れです。設定を確認してください。</string>
     <string name="zhipu_api_key_hint">Zhipu コーディングプランのページで作成したプラン API キー（チームプランはチームキーを使用）</string>
     <string name="zhipu_invalid_key">Zhipu API キーが無効または期限切れです。設定を確認してください。</string>
+    <string name="mistral_api_key_hint">組織の使用状況を読み取る権限を持つ console.mistral.ai（La Plateforme）の Mistral API キー</string>
+    <string name="mistral_invalid_key">Mistral API キーが無効または期限切れ、あるいは使用権限がありません。設定を確認してください。</string>
     <string name="widget_fetch_failed">取得に失敗</string>
     <string name="widget_error_session_expired">ログインの有効期限が切れました。再度ログインしてください</string>
     <string name="widget_error_quota_unavailable">プラットフォームが表示できるクォータデータを返しませんでした</string>
